@@ -13,7 +13,7 @@ class DBManager:
             self._get_data()
         except FileNotFoundError:
             with open(filename, "w", encoding="utf-8") as f:
-                self.data = {"users_info": {}}
+                self.data = {"users_info": {}, "mikio_game": {}}
                 json.dump(self.data, f)
 
     @staticmethod
@@ -36,10 +36,14 @@ class DBManager:
     def _create_user_profile(self):
         return {"warns": 0, "data": "", "nick": ""}
 
+    def _create_mikio_profile(self):
+        return {"money": 0, "level": 1, "mining_cooldown": 0}
+
     @auto_save
     def set_warns(self, user_id: int, warns: int):
+        user_id = str(user_id)
         if user_id in self.data["users_info"]:
-            self.data["users_info"][str.user_id]["warns"] = warns
+            self.data["users_info"][user_id]["warns"] = warns
         else:
             self.data["users_info"][user_id] = self._create_user_profile()
             self.data["users_info"][user_id]["warns"] = warns
@@ -50,5 +54,54 @@ class DBManager:
             return self.data["users_info"][str(user_id)]["warns"]
         return None
 
+    @auto_save
+    def set_money(self, user_id: int, amount: int):
+        user_id = str(user_id)
+        if user_id in self.data['mikio_game']:
+            self.data['mikio_game'][user_id]["money"] = amount
+        else:
+            self.data['mikio_game'][user_id] = self._create_mikio_profile()
+            self.data['mikio_game'][user_id]["money"] = amount
+
+    def get_money(self, user_id: int):
+        self._get_data()
+        if str(user_id) in self.data["mikio_game"]:
+            return self.data["mikio_game"][str(user_id)]["money"]
+        return None
+
+    @auto_save
+    def set_level(self, user_id: int, level: int):
+        user_id = str(user_id)
+        if user_id in self.data['mikio_game']:
+            self.data['mikio_game'][user_id]["level"] = level
+        else:
+            self.data['mikio_game'][user_id] = self._create_mikio_profile()
+            self.data['mikio_game'][user_id]["level"] = level
+
+    def get_level(self, user_id: int):
+        self._get_data()
+        if str(user_id) in self.data["mikio_game"]:
+            return self.data["mikio_game"][str(user_id)]["level"]
+        return None
+
+    @auto_save
+    def set_cooldown(self, user_id: int, time: int):
+        user_id = str(user_id)
+        if user_id in self.data['mikio_game']:
+            self.data['mikio_game'][user_id]["mining_cooldown"] = time
+        else:
+            self.data['mikio_game'][user_id] = self._create_mikio_profile()
+            self.data['mikio_game'][user_id]["mining_cooldown"] = time
+
+    def get_cooldown(self, user_id: int):
+        self._get_data()
+        if str(user_id) in self.data["mikio_game"]:
+            return self.data["mikio_game"][str(user_id)]["mining_cooldown"]
+        return None
+
 if __name__ == "__main__":
     db = DBManager(DB_FILENAME)
+    db.set_money(123, 500)
+    db.set_level(123, 50)
+    db.set_cooldown(123, 50)
+    print(db.get_money(123))

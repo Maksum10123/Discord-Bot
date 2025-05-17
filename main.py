@@ -8,7 +8,7 @@ from db.database_manager import DBManager
 class MyBot(commands.Bot):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.initial_extensions = ["cogs.weather", "cogs.moderator"]
+        self.initial_extensions = ["cogs.weather", "cogs.moderator", "cogs.mikio"]
         self.db = DBManager(DB_FILENAME)
 
     async def setup_hook(self):

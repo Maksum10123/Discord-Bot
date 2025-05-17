@@ -16,7 +16,9 @@ class ModeratorCog(commands.Cog):
         else:
             warns += 1
         self.bot.db.set_warns(user_id=id, warns=warns)
-        await interaction.response.send_message(f"Варн выдан {id}")
+        await interaction.response.send_message(f"Варн выдан {id}", ephemeral=True)
+        await member.send("Короче тебе выдали варн.")
+
 
 async def setup(bot):
     await bot.add_cog(ModeratorCog(bot))

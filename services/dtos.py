@@ -8,4 +8,3 @@ class WeatherDTO(NamedTuple):
     humidity: int
     speed: float
     icon_url: str
-
