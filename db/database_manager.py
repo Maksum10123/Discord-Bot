@@ -1,7 +1,5 @@
-import json
-
+import json, datetime
 from typing_extensions import Optional
-
 from config import DB_FILENAME
 
 
@@ -37,7 +35,7 @@ class DBManager:
         return {"warns": 0, "data": "", "nick": ""}
 
     def _create_mikio_profile(self):
-        return {"money": 0, "level": 1, "mining_cooldown": 0}
+        return {"money": 0, "level": 1, "mining_cooldown": (datetime.datetime.now()-datetime.timedelta(hours=1)).isoformat()}
 
     @auto_save
     def set_warns(self, user_id: int, warns: int):
