@@ -15,6 +15,10 @@ class MyBot(commands.Bot):
         for ext in self.initial_extensions:
             await self.load_extension(ext)
 
+    def get_log_channel(self, guild_id):
+        return self.get_channel(self.db.get_channel(guild_id=guild_id))
+
+
     async def on_ready(self):
         await self.tree.sync(guild=None)
         print("ready")
@@ -36,7 +40,7 @@ class MyBot(commands.Bot):
 
         if message.author == self.user:
             return
-        channel = self.get_channel(1368217587732840529)
+        channel = self.get_log_channel(message.guild.id)
         if channel:
             await channel.send(embed=embed)
 
@@ -58,7 +62,7 @@ class MyBot(commands.Bot):
         embed.set_footer(text=f"id сообщения: {message_id} - {deletion_time}")
         if after.author == self.user:
             return
-        channel = self.get_channel(1368217587732840529)
+        channel = self.get_log_channel(after.guild.id)
         if channel:
             await channel.send(embed=embed)
 
@@ -73,7 +77,7 @@ class MyBot(commands.Bot):
         embed.set_footer(text=f"Дата Создания {create}")
         if invite.inviter == self.user:
             return
-        channel = self.get_channel(1368217587732840529)
+        channel = self.get_log_channel(invite.guild.id)
         if channel:
             await channel.send(embed=embed)
 
@@ -82,11 +86,8 @@ class MyBot(commands.Bot):
         user = after.mention
         avatar = after.avatar.url
 
-        before_roles = set(before.roles)
-        after_roles = set(after.roles)
-
-        added_roles = after_roles - before_roles
-        removed_roles = before_roles - after_roles
+        added_roles = set(after.roles) - set(before.roles)
+        removed_roles = set(before.roles) - set(after.roles)
 
         embed = discord.Embed(title="Обновлённые роли", description=f"Участник: {user}", color=discord.Color.blurple())
 
@@ -101,7 +102,7 @@ class MyBot(commands.Bot):
 
         if after.mention == self.user:
             return
-        channel = self.get_channel(1368217587732840529)
+        channel = self.get_log_channel(after.guild.id)
         if channel:
             await channel.send(embed=embed)
 
