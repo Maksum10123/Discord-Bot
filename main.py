@@ -109,4 +109,4 @@ class MyBot(commands.Bot):
 
 bot = MyBot(command_prefix="!@#$%^&*(", intents=discord.Intents.all())
 
-bot.run(TOKEN)
+bot.run(TOKEN) # use .env
