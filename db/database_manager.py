@@ -1,7 +1,5 @@
-import json
-
+import json, datetime
 from typing_extensions import Optional
-
 from config import DB_FILENAME
 
 
@@ -13,7 +11,7 @@ class DBManager:
             self._get_data()
         except FileNotFoundError:
             with open(filename, "w", encoding="utf-8") as f:
-                self.data = {"users_info": {}, "mikio_game": {}}
+                self.data = {"users_info": {}, "mikio_game": {}, "guild": {}}
                 json.dump(self.data, f)
 
     @staticmethod
@@ -37,7 +35,7 @@ class DBManager:
         return {"warns": 0, "data": "", "nick": ""}
 
     def _create_mikio_profile(self):
-        return {"money": 0, "level": 1, "mining_cooldown": 0}
+        return {"money": 0, "level": 1, "mining_cooldown": (datetime.datetime.now()-datetime.timedelta(hours=1)).isoformat()}
 
     @auto_save
     def set_warns(self, user_id: int, warns: int):
@@ -99,9 +97,17 @@ class DBManager:
             return self.data["mikio_game"][str(user_id)]["mining_cooldown"]
         return None
 
+    @auto_save
+    def set_channel(self, guild_id: int, channel_id: int):
+        self.data['guild'][str(guild_id)] = channel_id
+
+    def get_channel(self, guild_id: int):
+        self._get_data()
+        return self.data["guild"].get(str(guild_id),None)
+
+
+
 if __name__ == "__main__":
     db = DBManager(DB_FILENAME)
-    db.set_money(123, 500)
-    db.set_level(123, 50)
-    db.set_cooldown(123, 50)
-    print(db.get_money(123))
+    db.set_channel(123, 500)
+    print(db.get_channel(123))
